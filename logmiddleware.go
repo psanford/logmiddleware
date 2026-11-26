@@ -35,6 +35,8 @@ func New(next http.Handler) http.Handler {
 
 		if reqId := r.Header.Get("X-LambdaHttp-Aws-Request-Id"); reqId != "" {
 			lgr = lgr.With("aws_request_id", reqId)
+		} else if reqId := r.Header.Get("Lambda-Web-Request-Id"); reqId != "" {
+			lgr = lgr.With("aws_request_id", reqId)
 		}
 
 		childCtx := WithLgrContext(r.Context(), lgr)
